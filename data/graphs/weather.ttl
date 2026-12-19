@@ -3,7 +3,7 @@
 @prefix tc: <https://example.org/travelclaim#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://example.org/graph/weather> prov:generatedAtTime "2026-12-19T09:08:23+00:00"^^xsd:dateTime ;
+<https://example.org/graph/weather> prov:generatedAtTime "2026-12-19T09:18:12+00:00"^^xsd:dateTime ;
     prov:wasDerivedFrom <https://aviationweather.gov/api/data/metar> .
 
 <https://example.org/observation/EDDF-20261218T1620Z> a sosa:Observation ;

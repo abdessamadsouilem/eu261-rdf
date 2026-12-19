@@ -30,6 +30,9 @@ TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript"}
 MAX_BODY = 1_000_000
 MAX_ROWS = 500
 ADMIN_PATHS = ("/admin", "/api/status", "/api/kg", "/api/entities", "/api/describe", "/api/sparql", "/api/jobs/")
+JOB_COOLDOWN = 600              # seconds between manual runs of one job when admin is open to the network
+open_to_network = False
+last_manual_run: dict[str, float] = {}
 ask_times: deque = deque()      # times of recent Claude calls, for the hourly limit
 
 
@@ -188,6 +191,10 @@ def api_ask(body: dict) -> dict:
 def api_job(name: str) -> dict:
     if name not in scheduler.JOBS:
         raise ApiError(f"Unknown job: {name}", 404)
+    wait = JOB_COOLDOWN - (time.time() - last_manual_run.get(name, 0))
+    if open_to_network and wait > 0:
+        raise ApiError(f"This job was run a moment ago. Try again in {int(wait // 60) + 1} min.", 429)
+    last_manual_run[name] = time.time()
     if not job_lock.acquire(blocking=False):
         raise ApiError("Another job is running. Wait for it to finish.", 409)
     try:
@@ -293,9 +300,11 @@ def lan_address() -> str | None:
 
 
 def serve(port: int = 8000, host: str = "127.0.0.1", jobs: bool = False) -> None:
+    global open_to_network
     local = host in ("127.0.0.1", "localhost", "::1")
-    if not local and not os.environ.get("ADMIN_PASSWORD"):
-        sys.exit("Refusing to listen on the network without an admin password. Set ADMIN_PASSWORD and start again.")
+    open_to_network = not local and not os.environ.get("ADMIN_PASSWORD")
+    if open_to_network:
+        print("Warning: admin page is open to anyone who can reach this server. Set ADMIN_PASSWORD to protect it.")
     server = ThreadingHTTPServer((host, port), Handler)
     shown = "127.0.0.1" if local else (lan_address() or host)
     print(f"Passenger page: http://{shown}:{port}/\nAdmin page:     http://{shown}:{port}/admin")

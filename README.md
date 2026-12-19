@@ -35,7 +35,8 @@ uv run python -m travelclaim serve          # http://127.0.0.1:8000/ and /admin
 - `ANTHROPIC_API_KEY` is read from `.env` in the project root if it is not set in the shell.
 - Open `/#demo` to load the worked example directly.
 
-The admin page has no login. The server binds to 127.0.0.1 for that reason; do not expose it.
+The admin page has no login unless `ADMIN_PASSWORD` is set (HTTP Basic, any user name). When it is open on a
+network address, each job can be run by hand at most once every 10 minutes.
 
 `ask` sends the text to Claude (`src/travelclaim/extract.py`), which only fills a
 fixed structure of facts. Missing facts come back as questions, not guesses.
