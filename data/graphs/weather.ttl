@@ -1,0 +1,340 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix tc: <https://example.org/travelclaim#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/graph/weather> prov:generatedAtTime "2026-12-19T09:08:23+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <https://aviationweather.gov/api/data/metar> .
+
+<https://example.org/observation/EDDF-20261218T1620Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/EDDF> ;
+    sosa:resultTime "2026-12-18T16:20:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR EDDF 181620Z AUTO 07004KT CAVOK 06/03 Q1002 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 4 .
+
+<https://example.org/observation/EDDF-20261218T1650Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/EDDF> ;
+    sosa:resultTime "2026-12-18T16:50:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR EDDF 181650Z AUTO 07003KT CAVOK 05/02 Q1002 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 3 .
+
+<https://example.org/observation/EDDF-20261218T1720Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/EDDF> ;
+    sosa:resultTime "2026-12-18T17:20:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR EDDF 181720Z AUTO VRB02KT 9999 FEW043 03/02 Q1003 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 2 .
+
+<https://example.org/observation/EDDF-20261218T1750Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/EDDF> ;
+    sosa:resultTime "2026-12-18T17:50:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR EDDF 181750Z AUTO 13001KT 9999 FEW043 03/01 Q1002 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 1 .
+
+<https://example.org/observation/EDDF-20261218T1820Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/EDDF> ;
+    sosa:resultTime "2026-12-18T18:20:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR EDDF 181820Z AUTO 05005KT CAVOK 03/02 Q1002 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 5 .
+
+<https://example.org/observation/EDDF-20261218T1850Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/EDDF> ;
+    sosa:resultTime "2026-12-18T18:50:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR EDDF 181850Z AUTO 13003KT 100V160 CAVOK 03/01 Q1002 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 3 .
+
+<https://example.org/observation/EDDF-20261219T0620Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/EDDF> ;
+    sosa:resultTime "2026-12-19T06:20:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR EDDF 190620Z AUTO 07004KT 9999 SCT043 05/03 Q0996 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 4 .
+
+<https://example.org/observation/EDDF-20261219T0650Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/EDDF> ;
+    sosa:resultTime "2026-12-19T06:50:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR EDDF 190650Z AUTO 03002KT 9999 BKN044 05/03 Q0996 TEMPO RA" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 2 .
+
+<https://example.org/observation/EDDF-20261219T0720Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/EDDF> ;
+    sosa:resultTime "2026-12-19T07:20:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR EDDF 190720Z AUTO 02003KT 340V060 9999 BKN047 05/03 Q0996 TEMPO RA" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 3 .
+
+<https://example.org/observation/EDDF-20261219T0750Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/EDDF> ;
+    sosa:resultTime "2026-12-19T07:50:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR EDDF 190750Z AUTO VRB02KT 9999 -RA BKN045 05/04 Q0996 TEMPO RA" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 2 ;
+    tc:wx "-RA" .
+
+<https://example.org/observation/EDDF-20261219T0820Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/EDDF> ;
+    sosa:resultTime "2026-12-19T08:20:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR EDDF 190820Z AUTO 08002KT 9999 -RA BKN042 BKN049 05/04 Q0996 TEMPO RA" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 2 ;
+    tc:wx "-RA" .
+
+<https://example.org/observation/EDDF-20261219T0850Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/EDDF> ;
+    sosa:resultTime "2026-12-19T08:50:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR EDDF 190850Z AUTO 07004KT 9999 -RA BKN040 06/04 Q0996 TEMPO RA" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 4 ;
+    tc:wx "-RA" .
+
+<https://example.org/observation/LEBL-20261218T1630Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LEBL> ;
+    sosa:resultTime "2026-12-18T16:30:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LEBL 181630Z 22007KT 180V250 9999 SCT020 SCT057 12/07 Q1009 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 7 .
+
+<https://example.org/observation/LEBL-20261218T1700Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LEBL> ;
+    sosa:resultTime "2026-12-18T17:00:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LEBL 181700Z 19004KT 160V220 9999 FEW030 11/07 Q1009 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 4 .
+
+<https://example.org/observation/LEBL-20261218T1730Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LEBL> ;
+    sosa:resultTime "2026-12-18T17:30:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LEBL 181730Z 20006KT 9999 FEW030 12/06 Q1009 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 6 .
+
+<https://example.org/observation/LEBL-20261218T1800Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LEBL> ;
+    sosa:resultTime "2026-12-18T18:00:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LEBL 181800Z 28004KT 200V360 9999 FEW020 11/07 Q1009 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 4 .
+
+<https://example.org/observation/LEBL-20261218T1830Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LEBL> ;
+    sosa:resultTime "2026-12-18T18:30:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LEBL 181830Z 34003KT 290V020 9999 FEW030 10/07 Q1009 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 3 .
+
+<https://example.org/observation/LEBL-20261218T1900Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LEBL> ;
+    sosa:resultTime "2026-12-18T19:00:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LEBL 181900Z 08003KT 9999 FEW020 10/07 Q1009 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 3 .
+
+<https://example.org/observation/LEBL-20261219T0630Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LEBL> ;
+    sosa:resultTime "2026-12-19T06:30:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LEBL 190630Z 31004KT 240V010 CAVOK 11/08 Q1005 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 4 .
+
+<https://example.org/observation/LEBL-20261219T0700Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LEBL> ;
+    sosa:resultTime "2026-12-19T07:00:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LEBL 190700Z 32004KT 250V020 9999 BKN057 10/07 Q1005 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 4 .
+
+<https://example.org/observation/LEBL-20261219T0730Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LEBL> ;
+    sosa:resultTime "2026-12-19T07:30:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LEBL 190730Z VRB05KT 9999 BKN056 11/09 Q1005 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 5 .
+
+<https://example.org/observation/LEBL-20261219T0800Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LEBL> ;
+    sosa:resultTime "2026-12-19T08:00:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LEBL 190800Z 35005KT 320V080 CAVOK 13/10 Q1005 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 5 .
+
+<https://example.org/observation/LEBL-20261219T0830Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LEBL> ;
+    sosa:resultTime "2026-12-19T08:30:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LEBL 190830Z 27005KT 210V010 CAVOK 14/11 Q1005 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 5 .
+
+<https://example.org/observation/LEBL-20261219T0900Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LEBL> ;
+    sosa:resultTime "2026-12-19T09:00:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LEBL 190900Z 24014KT 9999 FEW003 15/11 Q1005 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 14 .
+
+<https://example.org/observation/LFPG-20261218T1630Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LFPG> ;
+    sosa:resultTime "2026-12-18T16:30:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LFPG 181630Z 20012KT 9999 -DZRA BKN013 BKN019 09/07 Q0997 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 12 ;
+    tc:wx "-DZ -RA" .
+
+<https://example.org/observation/LFPG-20261218T1700Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LFPG> ;
+    sosa:resultTime "2026-12-18T17:00:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LFPG 181700Z 20009KT 8000 -DZRA BKN009 BKN015 09/08 Q0997 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 4.97 ;
+    tc:windKt 9 ;
+    tc:wx "-DZ -RA" .
+
+<https://example.org/observation/LFPG-20261218T1730Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LFPG> ;
+    sosa:resultTime "2026-12-18T17:30:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LFPG 181730Z 21012KT 8000 -DZ SCT009 BKN012 09/08 Q0998 NOSIG" ;
+    tc:severe false ;
+    tc:visibilitySM 4.97 ;
+    tc:windKt 12 ;
+    tc:wx "-DZ" .
+
+<https://example.org/observation/LFPG-20261218T1800Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LFPG> ;
+    sosa:resultTime "2026-12-18T18:00:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LFPG 181800Z 22011KT 9999 BKN014 BKN019 09/08 Q0998 TEMPO BKN012" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 11 .
+
+<https://example.org/observation/LFPG-20261218T1830Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LFPG> ;
+    sosa:resultTime "2026-12-18T18:30:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LFPG 181830Z 21011KT 9999 FEW011 BKN014 BKN020 09/08 Q0998 TEMPO BKN012" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 11 .
+
+<https://example.org/observation/LFPG-20261218T1900Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LFPG> ;
+    sosa:resultTime "2026-12-18T19:00:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LFPG 181900Z 21013KT 9999 BKN014 BKN053 10/07 Q0998 TEMPO BKN012" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 13 .
+
+<https://example.org/observation/LFPG-20261219T0630Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LFPG> ;
+    sosa:resultTime "2026-12-19T06:30:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LFPG 190630Z 19019KT 8000 -RA BKN006 BKN014 08/08 Q0986 TEMPO 17020G35KT 4000 RA BKN012" ;
+    tc:severe false ;
+    tc:visibilitySM 4.97 ;
+    tc:windKt 19 ;
+    tc:wx "-RA" .
+
+<https://example.org/observation/LFPG-20261219T0700Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LFPG> ;
+    sosa:resultTime "2026-12-19T07:00:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LFPG 190700Z 19017KT 8000 -RA BKN006 BKN014 09/08 Q0986 TEMPO 17020G35KT 4000 RA BKN012" ;
+    tc:severe false ;
+    tc:visibilitySM 4.97 ;
+    tc:windKt 17 ;
+    tc:wx "-RA" .
+
+<https://example.org/observation/LFPG-20261219T0730Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LFPG> ;
+    sosa:resultTime "2026-12-19T07:30:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LFPG 190730Z 19016KT 9999 BKN006 BKN014 09/08 Q0985 RERA TEMPO 17020G35KT 4000 RA BKN012" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 16 .
+
+<https://example.org/observation/LFPG-20261219T0800Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LFPG> ;
+    sosa:resultTime "2026-12-19T08:00:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LFPG 190800Z 19017KT 9999 BKN008 BKN013 10/09 Q0985 RERA TEMPO 17020G35KT 4000 RA BKN012" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 17 .
+
+<https://example.org/observation/LFPG-20261219T0830Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LFPG> ;
+    sosa:resultTime "2026-12-19T08:30:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LFPG 190830Z 20015KT 170V240 9999 BKN011 BKN020 10/09 Q0985 RERA TEMPO 17020G35KT 4000 RA BKN012" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 15 .
+
+<https://example.org/observation/LFPG-20261219T0900Z> a sosa:Observation ;
+    prov:wasDerivedFrom "https://aviationweather.gov/api/data/metar"^^xsd:anyURI ;
+    sosa:hasFeatureOfInterest <https://example.org/airport/LFPG> ;
+    sosa:resultTime "2026-12-19T09:00:00+00:00"^^xsd:dateTime ;
+    tc:rawMetar "METAR LFPG 190900Z 21015KT 9999 BKN013 BKN020 11/09 Q0986 RERA TEMPO 17020G35KT 4000 RA BKN012" ;
+    tc:severe false ;
+    tc:visibilitySM 6.0 ;
+    tc:windKt 15 .
+

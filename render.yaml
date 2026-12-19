@@ -1,0 +1,17 @@
+# Render blueprint: one free web service. The cron jobs run inside the web process (--jobs)
+# because a free service has no persistent disk to share with a separate cron service.
+services:
+  - type: web
+    name: travelclaim
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: PYTHONPATH=src python -m travelclaim serve --host 0.0.0.0 --jobs
+    healthCheckPath: /
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ASK_LIMIT_PER_HOUR
+        value: "30"

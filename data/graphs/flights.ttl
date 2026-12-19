@@ -1,0 +1,469 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix tc: <https://example.org/travelclaim#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/graph/flights> prov:generatedAtTime "2026-12-19T09:08:23+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <https://api.adsb.lol/> .
+
+<https://example.org/sighting/EDDF-02a1ad-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "LBT2608" ;
+    tc:hex "02a1ad" ;
+    tc:nearAirport <https://example.org/airport/EDDF> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/EDDF-06a0b0-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "QTR52U" ;
+    tc:hex "06a0b0" ;
+    tc:nearAirport <https://example.org/airport/EDDF> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/EDDF-300557-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "DLH3K" ;
+    tc:hex "300557" ;
+    tc:nearAirport <https://example.org/airport/EDDF> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/EDDF-3c64a2-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "DLH04A" ;
+    tc:hex "3c64a2" ;
+    tc:nearAirport <https://example.org/airport/EDDF> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/EDDF-3c64ad-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "DLH03C" ;
+    tc:hex "3c64ad" ;
+    tc:nearAirport <https://example.org/airport/EDDF> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/EDDF-3c65d9-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "DLH1U" ;
+    tc:hex "3c65d9" ;
+    tc:nearAirport <https://example.org/airport/EDDF> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/EDDF-3c664c-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "DLH9HX" ;
+    tc:hex "3c664c" ;
+    tc:nearAirport <https://example.org/airport/EDDF> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/EDDF-3c6655-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "DLH7EW" ;
+    tc:hex "3c6655" ;
+    tc:nearAirport <https://example.org/airport/EDDF> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/EDDF-3c66b6-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "OCN2Y" ;
+    tc:hex "3c66b6" ;
+    tc:nearAirport <https://example.org/airport/EDDF> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/EDDF-3c6704-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "DLH455" ;
+    tc:hex "3c6704" ;
+    tc:nearAirport <https://example.org/airport/EDDF> ;
+    tc:onGround true ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/EDDF-407180-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "EXS51K" ;
+    tc:hex "407180" ;
+    tc:nearAirport <https://example.org/airport/EDDF> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/EDDF-48c2a7-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "RYR791K" ;
+    tc:hex "48c2a7" ;
+    tc:nearAirport <https://example.org/airport/EDDF> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/EDDF-4a2022-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "ROT301V" ;
+    tc:hex "4a2022" ;
+    tc:nearAirport <https://example.org/airport/EDDF> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/EDDF-4b1804-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "SWR3ZD" ;
+    tc:hex "4b1804" ;
+    tc:nearAirport <https://example.org/airport/EDDF> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/EDDF-4ca4f0-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "RYR4XE" ;
+    tc:hex "4ca4f0" ;
+    tc:nearAirport <https://example.org/airport/EDDF> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/EDDF-511195-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "CFG7UV" ;
+    tc:hex "511195" ;
+    tc:nearAirport <https://example.org/airport/EDDF> ;
+    tc:onGround true ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/EDDF-c053f6-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "ACA845" ;
+    tc:hex "c053f6" ;
+    tc:nearAirport <https://example.org/airport/EDDF> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-344045-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "7777XBEG" ;
+    tc:hex "344045" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround true ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-3443d1-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "VLG2SM" ;
+    tc:hex "3443d1" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround true ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-34440a-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "VLG45GT" ;
+    tc:hex "34440a" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround true ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-345043-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "VLG5XD" ;
+    tc:hex "345043" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-345107-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "VLG66UR" ;
+    tc:hex "345107" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround true ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-345107-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "VLG86ZW" ;
+    tc:hex "345107" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround true ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-3452c8-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "ANE39CY" ;
+    tc:hex "3452c8" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-345645-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "VLG50PB" ;
+    tc:hex "345645" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround true ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-346610-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "VLG8LG" ;
+    tc:hex "346610" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-347219-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "IBE04ZY" ;
+    tc:hex "347219" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround true ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-34858b-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "BSO1MA" ;
+    tc:hex "34858b" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-3c49cb-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "EWG1VR" ;
+    tc:hex "3c49cb" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround true ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-3c66b5-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "OCN1TC" ;
+    tc:hex "3c66b5" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-407f5f-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "EZY51BW" ;
+    tc:hex "407f5f" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround true ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-471d64-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "WZZ5534" ;
+    tc:hex "471d64" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-471db3-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "WZZ182" ;
+    tc:hex "471db3" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-471db5-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "WZZ1208" ;
+    tc:hex "471db5" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-471f68-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "WMT468" ;
+    tc:hex "471f68" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround true ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-49d675-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "ELI30B" ;
+    tc:hex "49d675" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-49d675-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "ELI30B" ;
+    tc:hex "49d675" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-4b1951-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "SWR44Y" ;
+    tc:hex "4b1951" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-4bb285-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "THY7WT" ;
+    tc:hex "4bb285" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-4ca2c1-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "RYR28NN" ;
+    tc:hex "4ca2c1" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround true ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-4ca569-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "RYR953K" ;
+    tc:hex "4ca569" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround true ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-4cac66-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "ABR421" ;
+    tc:hex "4cac66" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround true ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-4d244c-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "RYR9HQ" ;
+    tc:hex "4d244c" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LEBL-a33a96-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "AAL66" ;
+    tc:hex "a33a96" ;
+    tc:nearAirport <https://example.org/airport/LEBL> ;
+    tc:onGround true ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-34768c-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "VLG47AV" ;
+    tc:hex "34768c" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-392aec-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "AFR1390" ;
+    tc:hex "392aec" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-392af2-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "AFR24VT" ;
+    tc:hex "392af2" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-3949e6-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "AFR57X" ;
+    tc:hex "3949e6" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-39856a-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "HOP56JU" ;
+    tc:hex "39856a" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-3985a9-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "AFR369Y" ;
+    tc:hex "3985a9" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-39bdac-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "AFR63PD" ;
+    tc:hex "39bdac" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-39cf10-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "AFR489" ;
+    tc:hex "39cf10" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-39d2a4-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "AFR62N" ;
+    tc:hex "39d2a4" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-39e681-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "AFR59NB" ;
+    tc:hex "39e681" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-39e697-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "AFR48SE" ;
+    tc:hex "39e697" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-3c4b35-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "DLH511" ;
+    tc:hex "3c4b35" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-40649f-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "BAW3VH" ;
+    tc:hex "40649f" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-40666a-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "EZY81PY" ;
+    tc:hex "40666a" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-4400e3-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "EJU54QK" ;
+    tc:hex "4400e3" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-440665-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "AUA36G" ;
+    tc:hex "440665" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-44cdc5-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "BEL5EN" ;
+    tc:hex "44cdc5" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-486257-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "KLM1523" ;
+    tc:hex "486257" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-4cad11-20261218T190059Z> a tc:Sighting ;
+    tc:callsign "RYR73GP" ;
+    tc:hex "4cad11" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-18T19:00:59+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-4d21b7-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "MLM318" ;
+    tc:hex "4d21b7" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-8966dc-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "AGI006" ;
+    tc:hex "8966dc" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround true ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+
+<https://example.org/sighting/LFPG-abed10-20261219T090823Z> a tc:Sighting ;
+    tc:callsign "FDX6071" ;
+    tc:hex "abed10" ;
+    tc:nearAirport <https://example.org/airport/LFPG> ;
+    tc:onGround false ;
+    tc:seenAt "2026-12-19T09:08:23+00:00"^^xsd:dateTime .
+

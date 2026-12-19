@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Claim Check</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top"><div>
+  <a class="brand" href="/">Travel Claim Check</a>
+  <nav><a href="/" aria-current="page">Check a journey</a><a href="/admin">Admin</a></nav>
+</div></header>
+
+<main class="narrow">
+  <section>
+    <h1>Check what you can claim for a delayed flight</h1>
+    <p class="lede">Describe what happened in your own words: airports, date, how late you arrived, the reason the airline gave, and anything you missed afterwards with its cost.</p>
+  </section>
+
+  <section>
+    <div class="panel">
+      <label for="story">What happened?</label>
+      <textarea id="story" placeholder="My flight from … to … on … was due at … and arrived … late. The airline said … I then missed …"></textarea>
+      <div class="row">
+        <button id="check">Check my claim</button>
+        <button id="fill" class="quiet">Use an example story</button>
+        <button id="worked" class="quiet">Show a worked example</button>
+      </div>
+      <p class="muted small">"Check my claim" sends your text to the Claude API to pick out the facts. "Show a worked example" uses a stored case and sends nothing.</p>
+    </div>
+  </section>
+
+  <section id="result" aria-live="polite"></section>
+</main>
+
+<script src="/app.js"></script>
+<script>
+const EXAMPLE = "My flight from Paris CDG to Barcelona on 10 December 2026 was due to land at 10:30 local time " +
+  "and arrived 4 hours 10 minutes late. The airline said it was a technical problem. I had booked everything " +
+  "separately: I missed my train to Valencia (62 euros) and because of that I missed my cruise from Valencia (940 euros).";
+
+function show(...nodes) { $("#result").replaceChildren(...nodes.flat().filter(Boolean)); }
+
+function showAnswer(data) {
+  if (data.questions) {
+    show(el("h2", {}, "A few more details are needed"),
+      el("div", { class: "notice" }, el("ul", {}, data.questions.map((q) => el("li", {}, q)))),
+      el("p", { class: "muted small" }, "Add these details to your text and check again."));
+    return;
+  }
+  show(el("h2", {}, "Result"), renderVerdict(data.verdict),
+    data.turtle ? el("details", {}, el("summary", {}, "Facts taken from your text (RDF)"), el("pre", {}, data.turtle)) : null);
+}
+
+function showError(error) { show(el("div", { class: "notice bad" }, error.message)); }
+
+async function runDemo() {
+  try {
+    const { cases } = await api("/api/cases");
+    const chosen = cases.find((c) => c.name === "missed-cruise") || cases[0];
+    showAnswer({ ...(await api("/api/assess", { turtle: chosen.turtle })), turtle: chosen.turtle });
+  } catch (error) { showError(error); }
+}
+
+$("#fill").addEventListener("click", () => { $("#story").value = EXAMPLE; $("#story").focus(); });
+$("#check").addEventListener("click", (event) => busy(event.target, "Reading your story…", async () => {
+  try { showAnswer(await api("/api/ask", { story: $("#story").value })); } catch (error) { showError(error); }
+}));
+$("#worked").addEventListener("click", (event) => busy(event.target, "Loading…", runDemo));
+if (location.hash === "#demo") runDemo();
+</script>
+</body>
+</html>

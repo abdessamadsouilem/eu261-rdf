@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Claim Admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top"><div>
+  <a class="brand" href="/">Travel Claim Check</a>
+  <nav><a href="/">Check a journey</a><a href="/admin" aria-current="page">Admin</a></nav>
+</div></header>
+
+<main>
+  <section>
+    <h1>Knowledge graph</h1>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="graph">Graph</button>
+      <button role="tab" data-tab="entities">Entities</button>
+      <button role="tab" data-tab="jobs">Sources and jobs</button>
+      <button role="tab" data-tab="tester">Claim tester</button>
+      <button role="tab" data-tab="sparql">SPARQL</button>
+    </div>
+  </section>
+
+  <section id="tab-graph">
+    <p class="muted small">What the dataset holds and where each part came from. Select any box to read its RDF. Hover to trace its links; each link is a stored triple.</p>
+    <div class="legend">
+      <span style="--c: var(--legal)">Legal</span><span style="--c: var(--airports)">Airports</span>
+      <span style="--c: var(--weather)">Weather</span><span style="--c: var(--flights)">Flights</span>
+    </div>
+    <div id="graph-view"></div>
+  </section>
+
+  <section id="tab-entities" hidden>
+    <p class="muted small">The kinds of things the model describes, the properties each one has, and how many are stored now. Select an entity or an example to read its RDF.</p>
+    <div id="entities-view" class="stack"></div>
+  </section>
+
+  <section id="tab-jobs" hidden>
+    <div id="stats" class="stats"></div>
+    <p id="key" class="small muted"></p>
+    <p class="muted small">One named graph per source. "Run now" fetches the source, converts it to RDF, validates it against the SHACL shapes and saves it. Airports and law take about a minute.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Graph</th><th>Triples</th><th>Source</th><th>Last saved (UTC)</th><th>Schedule</th><th>Job</th></tr></thead>
+      <tbody id="graphs"></tbody>
+    </table></div>
+    <div id="job-message" aria-live="polite"></div>
+  </section>
+
+  <section id="tab-tester" hidden>
+    <p class="muted small">Runs the rule engine on a claim written as Turtle. No LLM involved.</p>
+    <div class="row" id="case-buttons"></div>
+    <textarea id="claim" class="code" spellcheck="false" aria-label="Claim graph in Turtle"></textarea>
+    <div class="row"><button id="run-claim">Assess claim</button></div>
+    <div id="claim-result" class="stack"></div>
+  </section>
+
+  <section id="tab-sparql" hidden>
+    <div class="row" id="presets"></div>
+    <label for="query" class="small muted">Query (read-only, runs over all graphs together)</label>
+    <textarea id="query" class="code" spellcheck="false"></textarea>
+    <div class="row"><button id="run-query">Run query</button><span id="query-info" class="muted small"></span></div>
+    <div id="query-result"></div>
+  </section>
+</main>
+
+<aside id="drawer" class="drawer" hidden aria-label="RDF of the selected node">
+  <header>
+    <div><p id="drawer-kind" class="eyebrow"></p><h2 id="drawer-title"></h2><p id="drawer-sub" class="muted small"></p></div>
+    <button id="drawer-close" class="quiet tiny">Close</button>
+  </header>
+  <div id="drawer-body" class="body"></div>
+</aside>
+
+<script src="/app.js"></script>
+<script src="/kg.js"></script>
+<script>
+const PREFIXES = `PREFIX tc: <https://example.org/travelclaim#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dct: <http://purl.org/dc/terms/>
+`;
+const PRESETS = {
+  "Rules and case law": `SELECT ?rule ?article ?jurisdiction ?case WHERE {
+  ?r a tc:Rule ; rdfs:label ?rule ; tc:jurisdiction ?jurisdiction .
+  OPTIONAL { ?r tc:article ?article }
+  OPTIONAL { ?r tc:interpretedBy ?c . ?c rdfs:label ?case }
+} ORDER BY ?rule ?case`,
+  "Legal texts from EUR-Lex": `SELECT ?celex ?title ?work WHERE {
+  ?work tc:celex ?celex ; rdfs:label ?title .
+  FILTER (isIRI(?work) && STRSTARTS(STR(?work), "http://publications.europa.eu/"))
+} ORDER BY ?celex`,
+  "Latest weather": `SELECT ?airport ?time ?severe ?metar WHERE {
+  ?o a sosa:Observation ; sosa:hasFeatureOfInterest ?a ; sosa:resultTime ?time ;
+     tc:severe ?severe ; tc:rawMetar ?metar .
+  ?a tc:icao ?airport .
+} ORDER BY DESC(?time) LIMIT 30`,
+  "Severe weather only": `SELECT ?airport ?time ?metar WHERE {
+  ?o a sosa:Observation ; sosa:hasFeatureOfInterest ?a ; sosa:resultTime ?time ;
+     tc:severe true ; tc:rawMetar ?metar .
+  ?a tc:icao ?airport .
+} ORDER BY DESC(?time)`,
+  "Aircraft on the ground": `SELECT ?airport ?callsign ?time WHERE {
+  ?s a tc:Sighting ; tc:callsign ?callsign ; tc:nearAirport ?a ; tc:onGround true ; tc:seenAt ?time .
+  ?a tc:icao ?airport .
+} ORDER BY DESC(?time) LIMIT 50`,
+  "Sightings per airport": `SELECT ?airport (COUNT(?s) AS ?sightings) (MAX(?time) AS ?latest) WHERE {
+  ?s a tc:Sighting ; tc:nearAirport ?a ; tc:seenAt ?time .
+  ?a tc:icao ?airport .
+} GROUP BY ?airport`,
+  "Find an airport": `SELECT ?icao ?iata ?name ?country WHERE {
+  ?a a tc:Airport ; tc:icao ?icao ; rdfs:label ?name ; tc:country ?country .
+  OPTIONAL { ?a tc:iata ?iata }
+  FILTER (CONTAINS(LCASE(?name), "barcelona"))
+}`,
+};
+const TABS = ["graph", "entities", "jobs", "tester", "sparql"];
+const KIND_NAMES = { source: "Origin", graph: "Named graph", rule: "Legal rule", act: "Legal act", case: "Court case",
+                     airport: "Airport", weather: "Weather reports", aircraft: "Aircraft sightings",
+                     entity: "Entity type", example: "Example" };
+let graphView = null;
+
+function showTab(name) {
+  if (!TABS.includes(name)) name = "graph";
+  for (const tab of TABS) $(`#tab-${tab}`).hidden = tab !== name;
+  for (const button of document.querySelectorAll(".tabs button")) {
+    button.setAttribute("aria-selected", String(button.dataset.tab === name));
+  }
+  closeDrawer();
+  if (location.hash.slice(1) !== name) history.replaceState(null, "", `${location.pathname}${location.search}#${name}`);
+}
+
+function closeDrawer() {
+  $("#drawer").hidden = true;
+  if (graphView) graphView.clearSelection();
+}
+
+async function openDrawer(node, links) {
+  $("#drawer-kind").textContent = KIND_NAMES[node.kind] || node.kind;
+  $("#drawer-title").textContent = node.label;
+  $("#drawer-sub").textContent = node.sub;
+  $("#drawer").hidden = false;
+  const body = $("#drawer-body");
+  body.replaceChildren(el("p", { class: "muted small" }, "Loading RDF…"));
+  try {
+    const rdf = await api("/api/describe", { iris: node.iris });
+    body.replaceChildren(
+      el("div", { class: "stack" }, el("p", { class: "eyebrow" }, "Where it comes from"),
+        rdf.graphs.length ? el("dl", {}, rdf.graphs.flatMap((g) => [
+          el("dt", {}, `${g.graph} graph`),
+          el("dd", {}, g.source.startsWith("http") ? el("a", { href: g.source, target: "_blank", rel: "noopener" }, g.source) : g.source,
+            g.saved ? el("div", { class: "muted small" }, `saved ${g.saved.replace("T", " ").replace("+00:00", " UTC")}`) : null),
+        ])) : el("p", { class: "muted small" }, "No stored triples for this node."),
+        node.href ? el("p", { class: "small" }, el("a", { href: node.href, target: "_blank", rel: "noopener" }, "Open the original source")) : null),
+      links.length ? el("div", { class: "stack" }, el("p", { class: "eyebrow" }, `Links (${links.length})`),
+        el("ul", { class: "small" }, links.map((l) => el("li", {}, el("span", { class: "mono" }, l.label), ` ${l.other}`)))) : null,
+      el("div", { class: "stack" },
+        el("p", { class: "eyebrow" }, rdf.shown < rdf.triples ? `RDF · first ${rdf.shown} of ${rdf.triples} triples` : `RDF · ${rdf.triples} triples`),
+        rdf.turtle ? el("pre", {}, rdf.turtle) : el("p", { class: "muted small" }, "Nothing stored yet. Run the job for this source.")));
+  } catch (error) {
+    body.replaceChildren(el("div", { class: "notice bad" }, error.message));
+  }
+}
+
+async function loadGraph() {
+  try {
+    graphView = renderKnowledgeGraph(await api("/api/kg"), openDrawer);
+    $("#graph-view").replaceChildren(graphView);
+    const wanted = new URLSearchParams(location.search).get("node");
+    if (wanted) graphView.selectById(wanted);
+  } catch (error) {
+    $("#graph-view").replaceChildren(el("div", { class: "notice bad" }, error.message));
+  }
+}
+
+async function loadEntities() {
+  try {
+    const { groups } = await api("/api/entities");
+    const open = (kind, label, sub, iri) => () => openDrawer({ kind, label, sub, iris: [iri] }, []);
+    $("#entities-view").replaceChildren(...groups.map((group) => el("div", { class: "stack" },
+      el("h2", {}, group.title),
+      el("div", { class: "tablewrap" }, el("table", { class: "entities" },
+        el("thead", {}, el("tr", {}, ["Entity", "Meaning", "Stored", "Properties", "Examples"].map((h) => el("th", {}, h)))),
+        el("tbody", {}, group.entities.map((e) => el("tr", {},
+          el("td", {}, el("button", { class: "link", onclick: open("entity", e.name, e.curie, e.iri) }, e.name),
+            el("div", { class: "mono muted" }, e.curie),
+            e.parent ? el("div", { class: "small muted" }, `kind of ${e.parent}`) : null),
+          el("td", {}, e.meaning || "No description in the ontology."),
+          el("td", { class: "num" }, e.count ? e.count.toLocaleString("en") : el("span", { class: "muted small", style: "white-space:nowrap" }, "per claim")),
+          el("td", {}, e.properties.length ? el("div", { class: "chips" }, e.properties.map((p) =>
+            el("span", { class: `chip${p.required ? " required" : ""}`, title: `${p.range ? `value: ${p.range}` : "value type not declared"}${p.required ? " · required" : ""}` }, p.name)))
+            : el("span", { class: "muted small" }, "none")),
+          el("td", {}, e.examples.length ? el("div", { class: "chips" }, e.examples.map((x) =>
+            el("button", { class: "tiny quiet", onclick: open("example", x.label, e.name, x.iri) }, x.label)))
+            : el("span", { class: "muted small" }, "none stored")),
+        )))))),
+    ), el("p", { class: "muted small" }, "\"Per claim\" entities are created when a journey is checked and are not kept in the store. Properties with a darker border are required by the SHACL shapes."));
+  } catch (error) {
+    $("#entities-view").replaceChildren(el("div", { class: "notice bad" }, error.message));
+  }
+}
+
+function table(vars, rows) {
+  return el("div", { class: "tablewrap" }, el("table", {},
+    el("thead", {}, el("tr", {}, vars.map((v) => el("th", {}, v)))),
+    el("tbody", {}, rows.map((row) => el("tr", {}, row.map((cell) => el("td", { class: "mono" }, cell)))))));
+}
+
+const every = (minutes) => (minutes >= 1440 ? `every ${minutes / 1440} day${minutes > 1440 ? "s" : ""}` : `every ${minutes} min`);
+
+async function loadStatus() {
+  const status = await api("/api/status");
+  const labels = { airports: "Airports", weather_observations: "Weather reports", aircraft_sightings: "Aircraft sightings",
+                   rules: "Legal rules", legal_sources: "Court cases" };
+  $("#stats").replaceChildren(...Object.entries(status.counts).map(([key, value]) =>
+    el("div", { class: "stat" }, el("b", {}, value.toLocaleString("en")), el("span", {}, labels[key]))));
+  $("#key").replaceChildren(el("span", { class: `dot ${status.claude_key ? "" : "off"}` }), status.claude_key
+    ? "Claude API key found. Plain-text claims work."
+    : "No Claude API key on the server. Plain-text claims are off; the claim tester still works.");
+  $("#graphs").replaceChildren(...status.graphs.map((g) => el("tr", {},
+    el("td", {}, el("span", { class: `dot ${g.triples ? "" : "off"}` }), el("strong", {}, g.name)),
+    el("td", { class: "num" }, g.triples.toLocaleString("en")),
+    el("td", { class: "mono" }, g.source),
+    el("td", { class: "mono" }, g.updated ? g.updated.replace("T", " ").replace("+00:00", "") : (g.job ? "not fetched yet" : "bundled")),
+    el("td", {}, g.interval_minutes ? every(g.interval_minutes) : "static file"),
+    el("td", {}, g.job ? el("button", { class: "tiny quiet", onclick: (event) => runJob(g.name, event.target) }, "Run now") : ""),
+  )));
+}
+
+async function runJob(name, button) {
+  await busy(button, "Running…", async () => {
+    try {
+      const result = await api(`/api/jobs/${name}`, {});
+      $("#job-message").replaceChildren(result.ok
+        ? el("p", { class: "small" }, `${name}: saved, graph now has ${result.triples.toLocaleString("en")} triples.`)
+        : el("div", { class: "notice bad" }, `${name} failed. ${result.error}`));
+    } catch (error) {
+      $("#job-message").replaceChildren(el("div", { class: "notice bad" }, error.message));
+    }
+  });
+  loadStatus();
+  loadGraph();
+  loadEntities();
+}
+
+async function runQuery(button) {
+  await busy(button, "Running…", async () => {
+    $("#query-info").textContent = "";
+    try {
+      const result = await api("/api/sparql", { query: $("#query").value });
+      if (result.type === "ASK") {
+        $("#query-result").replaceChildren(el("div", { class: "notice" }, result.answer ? "Yes (true)" : "No (false)"));
+      } else if (result.type === "SELECT") {
+        $("#query-info").textContent = result.total > result.rows.length
+          ? `Showing ${result.rows.length} of ${result.total} rows` : `${result.total} row${result.total === 1 ? "" : "s"}`;
+        $("#query-result").replaceChildren(result.total ? table(result.vars, result.rows)
+          : el("div", { class: "notice" }, "No rows match. If you expected data, check that the job for that graph has run."));
+      } else {
+        $("#query-result").replaceChildren(el("pre", {}, result.turtle));
+      }
+    } catch (error) {
+      $("#query-result").replaceChildren(el("div", { class: "notice bad" }, error.message));
+    }
+  });
+}
+
+async function runClaim(button) {
+  await busy(button, "Assessing…", async () => {
+    try {
+      const { verdict } = await api("/api/assess", { turtle: $("#claim").value });
+      $("#claim-result").replaceChildren(...renderVerdict(verdict),
+        el("details", {}, el("summary", {}, "Verdict as JSON"), el("pre", {}, JSON.stringify(verdict, null, 2))));
+    } catch (error) {
+      $("#claim-result").replaceChildren(el("div", { class: "notice bad" }, error.message));
+    }
+  });
+}
+
+function setQuery(body) { $("#query").value = PREFIXES + body; }
+
+for (const button of document.querySelectorAll(".tabs button")) button.addEventListener("click", () => showTab(button.dataset.tab));
+window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeDrawer(); });
+$("#drawer-close").addEventListener("click", closeDrawer);
+showTab(location.hash.slice(1));
+
+$("#presets").replaceChildren(...Object.entries(PRESETS).map(([name, body]) =>
+  el("button", { class: "tiny quiet", onclick: () => { setQuery(body); runQuery($("#run-query")); } }, name)));
+setQuery(PRESETS["Rules and case law"]);
+$("#run-query").addEventListener("click", (event) => runQuery(event.target));
+$("#run-claim").addEventListener("click", (event) => runClaim(event.target));
+if (new URLSearchParams(location.search).has("run")) runQuery($("#run-query"));
+
+api("/api/cases").then(({ cases }) => {
+  $("#case-buttons").replaceChildren(...cases.map((c) => el("button", { class: "tiny quiet",
+    onclick: () => { $("#claim").value = c.turtle; runClaim($("#run-claim")); } }, `Load ${c.name}`)));
+  if (cases.length) $("#claim").value = cases[0].turtle;
+}).catch(() => {});
+loadGraph();
+loadEntities();
+loadStatus().catch((error) => { $("#key").textContent = error.message; });
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+@prefix tc:   <https://example.org/travelclaim#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+
+<https://example.org/travelclaim> a owl:Ontology ;
+    rdfs:label "Travel claim ontology (prototype)" .
+
+# --- Journey and legs -------------------------------------------------------
+tc:Journey   a owl:Class ; rdfs:label "Journey" .
+tc:Leg       a owl:Class ; rdfs:label "Leg" .
+tc:FlightLeg a owl:Class ; rdfs:subClassOf tc:Leg ; rdfs:label "Flight leg" .
+tc:TrainLeg  a owl:Class ; rdfs:subClassOf tc:Leg ; rdfs:label "Train leg" .
+tc:CruiseLeg a owl:Class ; rdfs:subClassOf tc:Leg ; rdfs:label "Cruise leg" .
+
+tc:hasLeg          a owl:ObjectProperty ; rdfs:domain tc:Journey ; rdfs:range tc:Leg .
+tc:bookingType     a owl:ObjectProperty ; rdfs:domain tc:Journey ; rdfs:range tc:BookingType .
+tc:missedBecauseOf a owl:ObjectProperty ; rdfs:domain tc:Leg ; rdfs:range tc:Leg ;
+    rdfs:comment "This leg was missed as a direct result of the disruption of the other leg." .
+tc:status          a owl:ObjectProperty ; rdfs:domain tc:Leg ; rdfs:range tc:LegStatus .
+tc:claimedCause    a owl:ObjectProperty ; rdfs:domain tc:Leg ; rdfs:range tc:Cause ;
+    rdfs:comment "Cause of the disruption as stated by the carrier or the passenger." .
+tc:departureAirport a owl:ObjectProperty ; rdfs:domain tc:FlightLeg ; rdfs:range tc:Airport .
+tc:arrivalAirport   a owl:ObjectProperty ; rdfs:domain tc:FlightLeg ; rdfs:range tc:Airport .
+
+tc:scheduledArrival     a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+tc:delayMinutes         a owl:DatatypeProperty ; rdfs:range xsd:integer ;
+    rdfs:comment "Delay at final arrival of this leg, in minutes, as claimed." .
+tc:lostValue            a owl:DatatypeProperty ; rdfs:range xsd:decimal ;
+    rdfs:comment "Money lost on this leg, in EUR." .
+tc:callsign             a owl:DatatypeProperty ; rdfs:range xsd:string .
+tc:operatedByEUCarrier  a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+
+# Facts the engine derives before rules run
+tc:distanceKm    a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+tc:intraEU       a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+tc:inScopeEU261  a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+
+tc:BookingType a owl:Class .
+tc:SeparateTickets a tc:BookingType ; rdfs:label "separate tickets" .
+tc:Package         a tc:BookingType ; rdfs:label "package from one organiser" .
+
+tc:LegStatus a owl:Class .
+tc:Delayed   a tc:LegStatus .
+tc:Cancelled a tc:LegStatus .
+tc:Missed    a tc:LegStatus .
+
+# --- Causes ----------------------------------------------------------------
+tc:Cause              a owl:Class .
+tc:ExtraordinaryCause a owl:Class ; rdfs:subClassOf tc:Cause ;
+    rdfs:comment "Cause that can count as an extraordinary circumstance under EU261 Art. 5(3). Classification is a prototype simplification of the case law." .
+
+tc:Weather          a tc:ExtraordinaryCause ; rdfs:label "adverse weather" .
+tc:ATCRestriction   a tc:ExtraordinaryCause ; rdfs:label "air traffic control restriction" .
+tc:BirdStrike       a tc:ExtraordinaryCause ; rdfs:label "bird strike" .
+tc:ThirdPartyStrike a tc:ExtraordinaryCause ; rdfs:label "strike by third parties" .
+tc:TechnicalFault   a tc:Cause ; rdfs:label "technical fault" .
+tc:CrewShortage     a tc:Cause ; rdfs:label "crew shortage" .
+tc:AirlineStaffStrike a tc:Cause ; rdfs:label "strike by the airline's own staff" .
+tc:Unknown          a tc:Cause ; rdfs:label "no cause given" .
+
+# --- Reference and evidence data -------------------------------------------
+tc:Airport  a owl:Class .
+tc:icao     a owl:DatatypeProperty ; rdfs:range xsd:string .
+tc:iata     a owl:DatatypeProperty ; rdfs:range xsd:string .
+tc:country  a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+tc:severe      a owl:DatatypeProperty ; rdfs:domain sosa:Observation ; rdfs:range xsd:boolean ;
+    rdfs:comment "Set at ingest by a heuristic over the METAR. Not a legal test." .
+tc:rawMetar    a owl:DatatypeProperty ; rdfs:range xsd:string .
+tc:wx          a owl:DatatypeProperty ; rdfs:range xsd:string .
+tc:windKt      a owl:DatatypeProperty ; rdfs:range xsd:integer .
+tc:gustKt      a owl:DatatypeProperty ; rdfs:range xsd:integer .
+tc:visibilitySM a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+
+tc:Sighting   a owl:Class ; rdfs:comment "One ADS-B position report of an aircraft near an airport." .
+tc:hex        a owl:DatatypeProperty ; rdfs:range xsd:string .
+tc:nearAirport a owl:ObjectProperty ; rdfs:range tc:Airport .
+tc:onGround   a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+tc:seenAt     a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+
+# --- Legal rules -----------------------------------------------------------
+tc:Rule         a owl:Class .
+tc:LegalSource  a owl:Class .
+tc:jurisdiction a owl:DatatypeProperty ; rdfs:range xsd:string .
+tc:mode         a owl:DatatypeProperty ; rdfs:range xsd:string .
+tc:article      a owl:DatatypeProperty ; rdfs:range xsd:string .
+tc:celex        a owl:DatatypeProperty ; rdfs:range xsd:string .
+tc:interpretedBy a owl:ObjectProperty ; rdfs:domain tc:Rule ; rdfs:range tc:LegalSource .

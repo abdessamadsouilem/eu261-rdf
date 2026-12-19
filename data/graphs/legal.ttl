@@ -1,0 +1,95 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix tc: <https://example.org/travelclaim#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/graph/legal> prov:generatedAtTime "2026-12-18T19:00:59+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <https://publications.europa.eu/webapi/rdf/sparql> .
+
+<https://example.org/rule/case-germanwings> dcterms:references <http://publications.europa.eu/resource/cellar/4b7a4a2c-6bdc-4ee6-9f71-f8b8dbdf1290>,
+        <http://publications.europa.eu/resource/cellar/7c16cf23-3413-11e4-8c3c-01aa75ed71a1> .
+
+<https://example.org/rule/case-krusemann> dcterms:references <http://publications.europa.eu/resource/cellar/1dc55acf-4250-11e8-b5fe-01aa75ed71a1>,
+        <http://publications.europa.eu/resource/cellar/d99a1ce1-4251-11e8-b5fe-01aa75ed71a1> .
+
+<https://example.org/rule/case-nelson> dcterms:references <http://publications.europa.eu/resource/cellar/90d92880-28c0-44d5-951e-1ea7e5301147>,
+        <http://publications.europa.eu/resource/cellar/f4016007-dca7-46e7-9d8e-ea0bfce834c1> .
+
+<https://example.org/rule/case-peskova> dcterms:references <http://publications.europa.eu/resource/cellar/7181b23b-30ad-11e7-9412-01aa75ed71a1>,
+        <http://publications.europa.eu/resource/cellar/7aa860d2-30ad-11e7-9412-01aa75ed71a1> .
+
+<https://example.org/rule/case-sturgeon> dcterms:references <http://publications.europa.eu/resource/cellar/15b45be3-f094-4ac3-a6c1-1430a699cf50> .
+
+<https://example.org/rule/case-vanderlans> dcterms:references <http://publications.europa.eu/resource/cellar/8ad14af3-d1ef-4c33-8126-12f1a5c8b208>,
+        <http://publications.europa.eu/resource/cellar/e65e33fd-5d23-11e5-afbf-01aa75ed71a1> .
+
+<https://example.org/rule/case-wallentin> dcterms:references <http://publications.europa.eu/resource/cellar/7a83e2d5-5b86-4cd4-972d-eb8b7e20037e> .
+
+<https://example.org/rule/eu261-art12> dcterms:references <http://publications.europa.eu/resource/cellar/439cd3a7-fd3c-4da7-8bf4-b0f60600c1d6> .
+
+<https://example.org/rule/eu261-art5-3> dcterms:references <http://publications.europa.eu/resource/cellar/439cd3a7-fd3c-4da7-8bf4-b0f60600c1d6> .
+
+<https://example.org/rule/eu261-art7> dcterms:references <http://publications.europa.eu/resource/cellar/439cd3a7-fd3c-4da7-8bf4-b0f60600c1d6> .
+
+<https://example.org/rule/montreal-art19> dcterms:references <http://publications.europa.eu/resource/cellar/f0a20831-51ff-477c-bc49-41f7b05e072e> .
+
+<https://example.org/rule/ptd-organiser> dcterms:references <http://publications.europa.eu/resource/cellar/d9dbbde8-9fd7-11e5-8781-01aa75ed71a1> .
+
+<http://publications.europa.eu/resource/cellar/15b45be3-f094-4ac3-a6c1-1430a699cf50> rdfs:label "Judgment of the Court (Fourth Chamber) of 19 November 2009.#Christopher Sturgeon, Gabriel Sturgeon and Alana Sturgeon v Condor Flugdienst GmbH (C-402/07) and Stefan Böck and Cornelia Lepuschitz v Air France SA (C-432/07).#References for a preliminary ruling: Bundesgerichtshof - Germany and Handelsgericht Wien - Austria.#Air transport - Regulation (EC) No 261/2004 - Article 2(l) and Articles 5, 6 and 7 - Concept of flight ‘delay’ and ‘cancellation’ - Right to compensation in the event of delay - Concept of ‘extraordinary circumstances’.#Joined cases C-402/07 and C-432/07."@en ;
+    owl:sameAs <http://publications.europa.eu/resource/celex/62007CJ0402> ;
+    tc:celex "62007CJ0402" .
+
+<http://publications.europa.eu/resource/cellar/1dc55acf-4250-11e8-b5fe-01aa75ed71a1> rdfs:label "Judgment of the Court (Third Chamber) of 17 April 2018.#Helga Krüsemann and Others v TUIfly GmbH.#References for a preliminary ruling from the Amtsgericht Hannover and Amtsgericht Düsseldorf.#References for a preliminary ruling — Transport — Common rules on compensation and assistance to passengers in the event of denied boarding and of cancellation or long delay of flights — Regulation (EC) No 261/2004 — Article 5(3) — Article 7(1) — Right to compensation — Exemption — ‘Extraordinary circumstances’ — ‘Wildcat strike’.#Joined Cases C-195/17, C-197/17 to C-203/17, C-226/17, C-228/17, C-254/17, C-274/17, C-275/17, C-278/17 to C-286/17 and C-290/17 to C-292/17."@en ;
+    owl:sameAs <http://publications.europa.eu/resource/celex/62017CJ0195> ;
+    tc:celex "62017CJ0195" .
+
+<http://publications.europa.eu/resource/cellar/4b7a4a2c-6bdc-4ee6-9f71-f8b8dbdf1290> owl:sameAs <http://publications.europa.eu/resource/celex/62013CJ0452> ;
+    tc:celex "62013CJ0452" .
+
+<http://publications.europa.eu/resource/cellar/7181b23b-30ad-11e7-9412-01aa75ed71a1> rdfs:label "Judgment of the Court (Third Chamber) of 4 May 2017.#Marcela Pešková and Jiří Peška v Travel Service a.s.#Request for a preliminary ruling from the Obvodní soud pro Prahu 6.#Reference for a preliminary ruling — Air transport — Regulation (EC) No 261/2004 — Article 5(3) — Compensation to passengers in the event of denied boarding and of cancellation or long delay of flights — Scope — Exemption from the obligation to pay compensation — Collision between an aircraft and a bird — Notion of ‘extraordinary circumstances’ — Notion of ‘reasonable measures’ to avoid extraordinary circumstances or the consequences thereof.#Case C-315/15."@en ;
+    owl:sameAs <http://publications.europa.eu/resource/celex/62015CJ0315> ;
+    tc:celex "62015CJ0315" .
+
+<http://publications.europa.eu/resource/cellar/7a83e2d5-5b86-4cd4-972d-eb8b7e20037e> rdfs:label "Judgment of the Court (Fourth Chamber) of 22 December 2008.#Friederike Wallentin-Hermann v Alitalia - Linee Aeree Italiane SpA.#Reference for a preliminary ruling: Handelsgericht Wien - Austria.#Carriage by air - Regulation (EC) No 261/2004 - Article 5 - Compensation and assistance to passengers in the event of cancellation of flights - Exemption from the obligation to pay compensation - Cancellation due to extraordinary circumstances which could not have been avoided even if all reasonable measures had been taken.#Case C-549/07."@en ;
+    owl:sameAs <http://publications.europa.eu/resource/celex/62007CJ0549> ;
+    tc:celex "62007CJ0549" .
+
+<http://publications.europa.eu/resource/cellar/7aa860d2-30ad-11e7-9412-01aa75ed71a1> owl:sameAs <http://publications.europa.eu/resource/celex/62015CJ0315> ;
+    tc:celex "62015CJ0315" .
+
+<http://publications.europa.eu/resource/cellar/7c16cf23-3413-11e4-8c3c-01aa75ed71a1> rdfs:label "Judgment of the Court (Ninth Chamber), 4 September 2014.#Germanwings GmbH v Ronny Henning.#Request for a preliminary ruling from the Landesgericht Salzburg.#Reference for a preliminary ruling — Air transport — Regulation (EC) No 261/2004 — Articles 2, 5 and 7 — Right to compensation in the event of a long delay to a flight — Length of delay — Concept of ‘arrival time’.#Case C‑452/13."@en ;
+    owl:sameAs <http://publications.europa.eu/resource/celex/62013CJ0452> ;
+    tc:celex "62013CJ0452" .
+
+<http://publications.europa.eu/resource/cellar/8ad14af3-d1ef-4c33-8126-12f1a5c8b208> owl:sameAs <http://publications.europa.eu/resource/celex/62014CJ0257> ;
+    tc:celex "62014CJ0257" .
+
+<http://publications.europa.eu/resource/cellar/90d92880-28c0-44d5-951e-1ea7e5301147> rdfs:label "Judgment of the Court (Grand Chamber), 23 October 2012.#Emeka Nelson and Others v Deutsche Lufthansa AG and TUI Travel plc and Others v Civil Aviation Authority.#References for a preliminary ruling from the Amtsgericht Köln (Germany) and the High Court of Justice of England and Wales, Queen’s Bench Division (Administrative Court).#Air transport – Regulation (EC) No 261/2004 – Articles 5 to 7 – Montreal Convention – Articles 19 and 29 – Right to compensation in the event of delay of flights – Compatibility.#Joined Cases C‑581/10 and C‑629/10."@en ;
+    owl:sameAs <http://publications.europa.eu/resource/celex/62010CJ0581> ;
+    tc:celex "62010CJ0581" .
+
+<http://publications.europa.eu/resource/cellar/d99a1ce1-4251-11e8-b5fe-01aa75ed71a1> owl:sameAs <http://publications.europa.eu/resource/celex/62017CJ0195> ;
+    tc:celex "62017CJ0195" .
+
+<http://publications.europa.eu/resource/cellar/d9dbbde8-9fd7-11e5-8781-01aa75ed71a1> rdfs:label "Directive (EU) 2015/2302 of the European Parliament and of the Council of 25 November 2015 on package travel and linked travel arrangements, amending Regulation (EC) No 2006/2004 and Directive 2011/83/EU of the European Parliament and of the Council and repealing Council Directive 90/314/EEC"@en ;
+    owl:sameAs <http://publications.europa.eu/resource/celex/32015L2302> ;
+    tc:celex "32015L2302" .
+
+<http://publications.europa.eu/resource/cellar/e65e33fd-5d23-11e5-afbf-01aa75ed71a1> rdfs:label "Judgment of the Court (Ninth Chamber) of 17 September 2015.#C. van der Lans v Koninklijke Luchtvaart Maatschappij NV.#Request for a preliminary ruling from the Rechtbank Amsterdam.#Reference for a preliminary ruling — Air transport — Passengers’ rights in the event of delay or cancellation of a flight — Regulation (EC) No 261/2004 — Article 5(3) — Denied boarding and cancellation — Long flight delay — Compensation and assistance to passengers — Extraordinary circumstances.#Case C-257/14."@en ;
+    owl:sameAs <http://publications.europa.eu/resource/celex/62014CJ0257> ;
+    tc:celex "62014CJ0257" .
+
+<http://publications.europa.eu/resource/cellar/f0a20831-51ff-477c-bc49-41f7b05e072e> rdfs:label "Convention for the Unification of Certain Rules for International Carriage by Air (the Montreal Convention)"@en ;
+    owl:sameAs <http://publications.europa.eu/resource/celex/22001A0718(01)> ;
+    tc:celex "22001A0718(01)" .
+
+<http://publications.europa.eu/resource/cellar/f4016007-dca7-46e7-9d8e-ea0bfce834c1> rdfs:label "Judgment of the Court (Grand Chamber), 23 October 2012.#Emeka Nelson and Others v Deutsche Lufthansa AG and TUI Travel plc and Others v Civil Aviation Authority.#References for a preliminary ruling from the Amtsgericht Köln (Germany) and the High Court of Justice of England and Wales, Queen’s Bench Division (Administrative Court).#Air transport – Regulation (EC) No 261/2004 – Articles 5 to 7 – Montreal Convention – Articles 19 and 29 – Right to compensation in the event of delay of flights – Compatibility.#Joined Cases C‑581/10 and C‑629/10."@en ;
+    owl:sameAs <http://publications.europa.eu/resource/celex/62010CJ0581> ;
+    tc:celex "62010CJ0581" .
+
+<http://publications.europa.eu/resource/cellar/439cd3a7-fd3c-4da7-8bf4-b0f60600c1d6> rdfs:label "Regulation (EC) No 261/2004 of the European Parliament and of the Council of 11 February 2004 establishing common rules on compensation and assistance to passengers in the event of denied boarding and of cancellation or long delay of flights, and repealing Regulation (EEC) No 295/91 (Text with EEA relevance) - Commission Statement"@en ;
+    owl:sameAs <http://publications.europa.eu/resource/celex/32004R0261> ;
+    tc:celex "32004R0261" .
+

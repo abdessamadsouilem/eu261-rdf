@@ -1,0 +1,18 @@
+# EU261 Art. 7: fixed compensation for a flight leg that arrives 3 hours late or more.
+# Distance bands follow Art. 7(1)(a)-(c). The cause is returned, not judged here:
+# the engine checks claimed extraordinary causes against evidence.
+PREFIX tc: <https://example.org/travelclaim#>
+
+SELECT ?journey ?leg ?delay ?distance ?amount ?cause ?extraordinary WHERE {
+  ?journey tc:hasLeg ?leg .
+  ?leg a tc:FlightLeg ;
+       tc:delayMinutes ?delay ;
+       tc:distanceKm ?distance ;
+       tc:intraEU ?intra ;
+       tc:inScopeEU261 true .
+  FILTER (?delay >= 180)
+  BIND (IF(?distance <= 1500, 250,
+        IF(?intra || ?distance <= 3500, 400, 600)) AS ?amount)
+  OPTIONAL { ?leg tc:claimedCause ?cause }
+  BIND (EXISTS { ?leg tc:claimedCause ?c . ?c a tc:ExtraordinaryCause } AS ?extraordinary)
+}

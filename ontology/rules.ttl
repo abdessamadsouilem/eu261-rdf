@@ -1,0 +1,47 @@
+@prefix tc:   <https://example.org/travelclaim#> .
+@prefix rule: <https://example.org/rule/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# Hand-written rule nodes. The legal cron job adds metadata for each CELEX
+# number from the EU Publications Office (CELLAR) next to these.
+# Summaries are prototype wording, to be reviewed by someone with legal training.
+
+rule:eu261-art7 a tc:Rule ;
+    rdfs:label "EU261 Art. 7 fixed compensation" ;
+    tc:jurisdiction "EU" ; tc:mode "air" ; tc:article "7" ; tc:celex "32004R0261" ;
+    dct:source <http://data.europa.eu/eli/reg/2004/261/oj> ;
+    rdfs:comment "EUR 250 up to 1,500 km; EUR 400 for intra-EU flights over 1,500 km and other flights between 1,500 and 3,500 km; EUR 600 otherwise. Applied to delays of 3 hours or more at arrival following Sturgeon." ;
+    tc:interpretedBy rule:case-sturgeon, rule:case-nelson, rule:case-germanwings .
+
+rule:eu261-art5-3 a tc:Rule ;
+    rdfs:label "EU261 Art. 5(3) extraordinary circumstances" ;
+    tc:jurisdiction "EU" ; tc:mode "air" ; tc:article "5(3)" ; tc:celex "32004R0261" ;
+    dct:source <http://data.europa.eu/eli/reg/2004/261/oj> ;
+    rdfs:comment "No Art. 7 compensation if the carrier proves extraordinary circumstances that could not have been avoided even if all reasonable measures had been taken." ;
+    tc:interpretedBy rule:case-wallentin, rule:case-vanderlans, rule:case-peskova, rule:case-krusemann .
+
+rule:eu261-art12 a tc:Rule ;
+    rdfs:label "EU261 Art. 12 further compensation" ;
+    tc:jurisdiction "EU" ; tc:mode "air" ; tc:article "12" ; tc:celex "32004R0261" ;
+    dct:source <http://data.europa.eu/eli/reg/2004/261/oj> ;
+    rdfs:comment "The regulation does not prevent further compensation; compensation granted under it may be deducted from such compensation." .
+
+rule:montreal-art19 a tc:Rule ;
+    rdfs:label "Montreal Convention Art. 19 damage caused by delay" ;
+    tc:jurisdiction "INT" ; tc:mode "air" ; tc:article "19, 22(1)" ; tc:celex "22001A0718(01)" ;
+    rdfs:comment "Carrier is liable for damage occasioned by delay unless it took all measures that could reasonably be required. Limit 6,303 SDR per passenger since 28 December 2024." .
+
+rule:ptd-organiser a tc:Rule ;
+    rdfs:label "Package Travel Directive organiser liability" ;
+    tc:jurisdiction "EU" ; tc:mode "package" ; tc:celex "32015L2302" ;
+    dct:source <http://data.europa.eu/eli/dir/2015/2302/oj> ;
+    rdfs:comment "The organiser is responsible for the performance of all travel services included in the package." .
+
+rule:case-sturgeon    a tc:LegalSource ; rdfs:label "Sturgeon, C-402/07 and C-432/07" ; tc:celex "62007CJ0402" .
+rule:case-wallentin   a tc:LegalSource ; rdfs:label "Wallentin-Hermann, C-549/07" ; tc:celex "62007CJ0549" .
+rule:case-nelson      a tc:LegalSource ; rdfs:label "Nelson, C-581/10 and C-629/10" ; tc:celex "62010CJ0581" .
+rule:case-germanwings a tc:LegalSource ; rdfs:label "Germanwings, C-452/13 (arrival time)" ; tc:celex "62013CJ0452" .
+rule:case-vanderlans  a tc:LegalSource ; rdfs:label "van der Lans, C-257/14 (technical fault)" ; tc:celex "62014CJ0257" .
+rule:case-peskova     a tc:LegalSource ; rdfs:label "Peskova, C-315/15 (bird strike)" ; tc:celex "62015CJ0315" .
+rule:case-krusemann   a tc:LegalSource ; rdfs:label "Krusemann, C-195/17 (wildcat strike)" ; tc:celex "62017CJ0195" .

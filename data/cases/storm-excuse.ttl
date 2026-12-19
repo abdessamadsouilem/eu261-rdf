@@ -1,0 +1,19 @@
+@prefix tc:      <https://example.org/travelclaim#> .
+@prefix airport: <https://example.org/airport/> .
+@prefix ex:      <https://example.org/claim/storm-excuse/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# Airline blames weather for a 5 hour delay, Frankfurt to New York.
+# The engine checks METAR reports at both airports around that time.
+# Change the date to a day the weather job has covered to see the check work.
+ex:journey a tc:Journey ;
+    tc:bookingType tc:SeparateTickets ;
+    tc:hasLeg ex:flight .
+
+ex:flight a tc:FlightLeg ;
+    tc:departureAirport airport:EDDF ;
+    tc:arrivalAirport airport:KJFK ;
+    tc:scheduledArrival "2026-12-18T22:00:00Z"^^xsd:dateTime ;
+    tc:delayMinutes 300 ;
+    tc:status tc:Delayed ;
+    tc:claimedCause tc:Weather .

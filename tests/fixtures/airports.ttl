@@ -1,0 +1,9 @@
+@prefix tc:      <https://example.org/travelclaim#> .
+@prefix airport: <https://example.org/airport/> .
+@prefix geo:     <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+
+airport:LFPG a tc:Airport ; tc:icao "LFPG" ; tc:country "FR" ; geo:lat 49.0097 ; geo:long 2.5479 .
+airport:LEBL a tc:Airport ; tc:icao "LEBL" ; tc:country "ES" ; geo:lat 41.2971 ; geo:long 2.0785 .
+airport:EDDF a tc:Airport ; tc:icao "EDDF" ; tc:country "DE" ; geo:lat 50.0333 ; geo:long 8.5706 .
+airport:GCTS a tc:Airport ; tc:icao "GCTS" ; tc:country "ES" ; geo:lat 28.0445 ; geo:long -16.5725 .
+airport:KJFK a tc:Airport ; tc:icao "KJFK" ; tc:country "US" ; geo:lat 40.6398 ; geo:long -73.7789 .

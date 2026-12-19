@@ -1,0 +1,28 @@
+@prefix tc:      <https://example.org/travelclaim#> .
+@prefix airport: <https://example.org/airport/> .
+@prefix ex:      <https://example.org/claim/missed-cruise/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# Flight lands late, passenger misses a train, then a cruise. Three separate tickets.
+# Example figures.
+ex:journey a tc:Journey ;
+    tc:bookingType tc:SeparateTickets ;
+    tc:hasLeg ex:flight, ex:train, ex:cruise .
+
+ex:flight a tc:FlightLeg ;
+    tc:departureAirport airport:LFPG ;
+    tc:arrivalAirport airport:LEBL ;
+    tc:scheduledArrival "2026-12-10T09:30:00Z"^^xsd:dateTime ;
+    tc:delayMinutes 250 ;
+    tc:status tc:Delayed ;
+    tc:claimedCause tc:TechnicalFault .
+
+ex:train a tc:TrainLeg ;
+    tc:status tc:Missed ;
+    tc:missedBecauseOf ex:flight ;
+    tc:lostValue 62.00 .
+
+ex:cruise a tc:CruiseLeg ;
+    tc:status tc:Missed ;
+    tc:missedBecauseOf ex:train ;
+    tc:lostValue 940.00 .

@@ -1,0 +1,13 @@
+# Consequential loss: every leg missed because of a chain that starts at a
+# disrupted flight leg. The property path walks the chain back to its root.
+PREFIX tc: <https://example.org/travelclaim#>
+
+SELECT ?journey ?root ?booking (SUM(?value) AS ?loss) (COUNT(?leg) AS ?legs) WHERE {
+  ?journey tc:hasLeg ?root ;
+           tc:bookingType ?booking .
+  ?root a tc:FlightLeg .
+  FILTER NOT EXISTS { ?root tc:missedBecauseOf ?earlier }
+  ?leg tc:missedBecauseOf+ ?root ;
+       tc:lostValue ?value .
+}
+GROUP BY ?journey ?root ?booking

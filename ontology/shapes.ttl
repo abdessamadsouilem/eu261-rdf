@@ -1,0 +1,37 @@
+@prefix tc:   <https://example.org/travelclaim#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix geo:  <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+
+tc:AirportShape a sh:NodeShape ; sh:targetClass tc:Airport ;
+    sh:property [ sh:path tc:icao ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[A-Z0-9]{4}$" ] ;
+    sh:property [ sh:path tc:country ; sh:minCount 1 ; sh:pattern "^[A-Z]{2}$" ] ;
+    sh:property [ sh:path geo:lat ; sh:minCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive -90 ; sh:maxInclusive 90 ] ;
+    sh:property [ sh:path geo:long ; sh:minCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive -180 ; sh:maxInclusive 180 ] .
+
+tc:ObservationShape a sh:NodeShape ; sh:targetClass sosa:Observation ;
+    sh:property [ sh:path sosa:hasFeatureOfInterest ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path sosa:resultTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path tc:rawMetar ; sh:minCount 1 ] ;
+    sh:property [ sh:path tc:severe ; sh:minCount 1 ; sh:datatype xsd:boolean ] .
+
+tc:SightingShape a sh:NodeShape ; sh:targetClass tc:Sighting ;
+    sh:property [ sh:path tc:callsign ; sh:minCount 1 ] ;
+    sh:property [ sh:path tc:nearAirport ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path tc:seenAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path tc:onGround ; sh:minCount 1 ; sh:datatype xsd:boolean ] .
+
+tc:JourneyShape a sh:NodeShape ; sh:targetClass tc:Journey ;
+    sh:property [ sh:path tc:hasLeg ; sh:minCount 1 ] ;
+    sh:property [ sh:path tc:bookingType ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( tc:SeparateTickets tc:Package ) ] .
+
+tc:FlightLegShape a sh:NodeShape ; sh:targetClass tc:FlightLeg ;
+    sh:property [ sh:path tc:departureAirport ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path tc:arrivalAirport ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path tc:scheduledArrival ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path tc:delayMinutes ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] .
+
+tc:MissedLegShape a sh:NodeShape ; sh:targetSubjectsOf tc:missedBecauseOf ;
+    sh:property [ sh:path tc:lostValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] .
