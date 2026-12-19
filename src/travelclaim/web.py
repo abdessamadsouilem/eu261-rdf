@@ -17,6 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from rdflib import Graph
+from rdflib.plugins.sparql import prepareQuery
 from rdflib.namespace import RDF
 
 from . import kgview, scheduler
@@ -113,13 +114,28 @@ def api_cases() -> dict:
                       for f in sorted((ROOT / "data" / "cases").glob("*.ttl"))]}
 
 
+def _reaches_outside(node) -> bool:
+    """True if a parsed query uses SERVICE (asks another server) anywhere in its pattern."""
+    if getattr(node, "name", None) == "ServiceGraphPattern":
+        return True
+    children = node.values() if isinstance(node, dict) else node if isinstance(node, (list, tuple)) else ()
+    return any(_reaches_outside(child) for child in children)
+
+
 def api_sparql(body: dict) -> dict:
     query = (body.get("query") or "").strip()
     if not query:
         raise ApiError("Query is empty.")
+    try:
+        prepared = prepareQuery(query)
+    except Exception as error:  # rdflib raises many types for bad queries
+        raise ApiError(f"Query failed: {error}")
+    # FROM / FROM NAMED make rdflib load the named file or URL on the server; SERVICE calls other servers.
+    if prepared.algebra.get("datasetClause") or _reaches_outside(prepared.algebra):
+        raise ApiError("FROM, FROM NAMED and SERVICE are turned off. Queries run on the stored graphs only.", 403)
     with graph_lock:
         try:
-            result = store.dataset().query(query)
+            result = store.dataset().query(prepared)
             if result.type == "ASK":
                 return {"type": "ASK", "answer": bool(result.askAnswer)}
             if result.type in ("CONSTRUCT", "DESCRIBE"):
@@ -229,7 +245,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": str(error)}, error.status)
         except Exception as error:
             self.log_error("unhandled: %r", error)
-            self._json({"error": f"Server error: {type(error).__name__}: {error}"}, 500)
+            self._json({"error": f"Server error ({type(error).__name__}). Details are in the server log."}, 500)
 
     def _authorized(self) -> bool:
         """Admin page and admin routes need the password when ADMIN_PASSWORD is set (HTTP Basic, any user name)."""
